@@ -133,16 +133,28 @@ const NearbyHealthEventsScreen = ({ navigation }: NearbyHealthEventsScreenProps)
         onPress={() => navigation.navigate('EventDetailsScreen', { event: item, distance: meters })}
         style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}
         accessibilityLabel={`View event details for ${item.title}`}
+        accessibilityHint="Opens the details for this health event"
         accessibilityRole="button"
       >
         <View style={styles.cardHeader}>
           <View style={[styles.typeBadge, { backgroundColor: theme.bg }]}>
-            <MaterialCommunityIcons name={theme.icon} size={14} color={theme.text} style={styles.badgeIcon} />
+            <MaterialCommunityIcons
+              name={theme.icon}
+              size={14}
+              color={theme.text}
+              style={styles.badgeIcon}
+              accessible={false}
+            />
             <Text style={[styles.typeText, { color: theme.text }]}>{item.type}</Text>
           </View>
           {distanceStr ? (
             <View style={styles.distanceBadge}>
-              <MaterialIcons name="navigation" size={12} color={PRIMARY_COLOR} />
+              <MaterialIcons
+                name="navigation"
+                size={12}
+                color={PRIMARY_COLOR}
+                accessible={false}
+              />
               <Text style={styles.distanceText}>{distanceStr}</Text>
             </View>
           ) : null}
@@ -160,19 +172,34 @@ const NearbyHealthEventsScreen = ({ navigation }: NearbyHealthEventsScreenProps)
 
         <View style={styles.cardFooter}>
           <View style={styles.footerItem}>
-            <MaterialCommunityIcons name="calendar" size={16} color={subtextColor} />
+            <MaterialCommunityIcons
+              name="calendar"
+              size={16}
+              color={subtextColor}
+              accessible={false}
+            />
             <Text style={[styles.footerText, { color: subtextColor }]}>
               {formatDateShortYear(item.date)}
             </Text>
           </View>
           <View style={styles.footerItem}>
-            <MaterialCommunityIcons name="clock-outline" size={16} color={subtextColor} />
+            <MaterialCommunityIcons
+              name="clock-outline"
+              size={16}
+              color={subtextColor}
+              accessible={false}
+            />
             <Text style={[styles.footerText, { color: subtextColor }]}>{item.time}</Text>
           </View>
         </View>
 
         <View style={[styles.footerItem, { marginTop: hp(0.8) }]}>
-          <MaterialCommunityIcons name="map-marker-outline" size={16} color={subtextColor} />
+          <MaterialCommunityIcons
+            name="map-marker-outline"
+            size={16}
+            color={subtextColor}
+            accessible={false}
+          />
           <Text style={[styles.footerText, { color: subtextColor }]} numberOfLines={1}>
             {item.address}
           </Text>
@@ -273,11 +300,24 @@ const NearbyHealthEventsScreen = ({ navigation }: NearbyHealthEventsScreenProps)
           style={styles.backButton}
           onPress={() => navigation.goBack()}
           accessibilityLabel="Go back"
+          accessibilityHint="Returns to the previous screen"
           accessibilityRole="button"
         >
-          <FontAwesome6 name="arrow-left" size={18} color={textColor} />
+          <FontAwesome6
+            name="arrow-left"
+            size={18}
+            color={textColor}
+            accessible={false}
+          />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: textColor }]}>Nearby Health Events</Text>
+
+        <Text
+          style={[styles.headerTitle, { color: textColor }]}
+          accessibilityRole="header"
+        >
+          Nearby Health Events
+        </Text>
+
         <View style={{ width: wp(10) }} />
       </View>
 
@@ -299,6 +339,7 @@ const NearbyHealthEventsScreen = ({ navigation }: NearbyHealthEventsScreenProps)
                     !active && { borderColor: cardBorder },
                   ]}
                   accessibilityLabel={`Filter by radius ${opt.label}`}
+                  accessibilityHint={`Shows health events within ${opt.label}`}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                 >

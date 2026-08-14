@@ -1,5 +1,3 @@
-
-
 import React, {useState} from 'react';
 import {TouchableOpacity} from 'react-native';
 import {YStack, XStack, Text, Avatar, Paragraph} from 'tamagui';
@@ -10,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Entypo from '@expo/vector-icons/Entypo';
 import {FontAwesome, Fontisto} from '@expo/vector-icons';
-import { formatWithOrdinalAndDay } from '../../lib/utils/dateUtils';
+import {formatRelativeTime} from '../../lib/utils/dateUtils';
 import ArticleFloatingMenu from '../home/AnimatedMenu';
 import {PRIMARY_COLOR} from '../../lib/ui/Theme';
 import {Comment} from '../../schemas/type';
@@ -68,7 +66,7 @@ export default function CommentItem({
   };
 
   const formatWithOrdinal = (date: string) =>
-    formatWithOrdinalAndDay(date);
+    formatRelativeTime(date);
 
   // Render mentions inline
   const renderTextWithMentions = (text: string) => {
@@ -249,4 +247,3 @@ export default function CommentItem({
     </YStack>
   );
 }
-
